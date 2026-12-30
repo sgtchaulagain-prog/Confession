@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif-body: "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-midnight: #0f0b12;
+  --color-midnight-soft: #17111c;
+  --color-velvet: #221726;
+  --color-ivory: #f5ede4;
+  --color-ivory-muted: #c7b9ae;
+  --color-champagne: #e2c290;
+  --color-champagne-soft: #f0d9b5;
+  --color-rose: #d96b7f;
+  --color-rose-soft: #f0a7b5;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #0f0b12;
+  color: #f5ede4;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-body {
+  font-family: var(--font-serif-body);
+}
+
+/* Editorial drop cap for the confession letter */
+.letter-drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.75rem;
+  font-weight: 500;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.18rem;
+  color: #e2c290;
+}
+
+/* Subtle film-like radial warmth */
+.ambient-glow {
+  background:
+    radial-gradient(65% 50% at 50% 0%, rgba(217, 107, 127, 0.12), transparent 70%),
+    radial-gradient(50% 40% at 80% 35%, rgba(226, 194, 144, 0.08), transparent 72%),
+    radial-gradient(45% 45% at 15% 70%, rgba(164, 72, 102, 0.09), transparent 72%);
+}
+
+/* Smooth reveal animation (compositor-only) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Gentle breathing animation for the wax seal */
+@keyframes sealPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 12px 36px rgba(154, 42, 66, 0.38);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 16px 46px rgba(217, 107, 127, 0.48);
+  }
+}
+
+.seal-glow {
+  animation: sealPulse 4.2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.gentle-float {
+  animation: gentleFloat 5.4s ease-in-out infinite;
+}
+
+@keyframes waxShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.champagne-text {
+  background: linear-gradient(
+    110deg,
+    #f0d9b5 0%,
+    #fff4e3 35%,
+    #e2c290 55%,
+    #f4c2cb 80%,
+    #f0d9b5 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: waxShimmer 8s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .seal-glow,
+  .gentle-float,
+  .champagne-text,
+  .animate-fade-in-up {
+    animation: none;
+  }
+}

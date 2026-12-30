@@ -1,0 +1,6 @@
+{
+  "name": "Before 2027 — A Letter for You",
+  "description": "A romantic single-page New Year 2027 confession letter with smooth animations, ambient fireworks, wish lanterns, and a playful moving No button.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
